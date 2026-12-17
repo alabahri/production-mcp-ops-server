@@ -1,0 +1,22 @@
+services:
+  mcp-ops-server:
+    build: .
+    container_name: production-mcp-ops-server
+    ports:
+      - "3100:3100"
+    environment:
+      MCP_TRANSPORT: http
+      HTTP_PORT: 3100
+      DB_PATH: /app/data/mcp-ops.db
+      APPROVAL_TTL_SECONDS: 900
+      RATE_LIMIT_MAX_REQUESTS: 60
+      RATE_LIMIT_WINDOW_MS: 60000
+      AUDIT_HMAC_SECRET: ${AUDIT_HMAC_SECRET:-replace-with-32-char-production-hmac-secret}
+      ALLOWED_WEBHOOK_HOSTS: ${ALLOWED_WEBHOOK_HOSTS:-hooks.slack.com}
+      LOG_LEVEL: info
+    volumes:
+      - mcp_ops_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  mcp_ops_data:
