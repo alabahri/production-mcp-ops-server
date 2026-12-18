@@ -40,8 +40,6 @@ Captured directly from [`benchmarks/gateway-bench.ts`](benchmarks/gateway-bench.
 
 ## Architecture & Two-Phase HITL Flow
 
-![Architecture](docs/architecture.png)
-
 ```mermaid
 sequenceDiagram
   autonumber
